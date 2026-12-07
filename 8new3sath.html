@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قهرمان جبر - بازی آموزشی عبارت‌های جبری</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #dbeafe 100%);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 780px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 8px 12px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .hero-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.65;
+            font-size: 0.96rem;
+        }
+
+        .level-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .level-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .level-rule-hint {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 540px) {
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .level-btn {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .level-btn:hover {
+            border-color: var(--primary);
+            background: #f5f3ff;
+        }
+
+        .level-btn.active {
+            border-color: var(--primary);
+            background: #eef2ff;
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.14);
+        }
+
+        .level-btn .lvl-name {
+            font-weight: 800;
+            font-size: 1rem;
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+
+        .level-btn .lvl-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .section-heading {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .topic-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topic-card:hover {
+            border-color: var(--primary);
+            background: #eef2ff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.1);
+        }
+
+        .topic-card .icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .topic-card h3 {
+            font-size: 1.06rem;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .topic-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .badges-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: var(--primary);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .q-num-badge {
+            color: #0f172a;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        .timer-badge {
+            color: var(--secondary);
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .score-badge {
+            color: var(--primary);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 18px;
+            padding: 22px 18px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .question-prompt {
+            font-size: 1.08rem;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.75;
+        }
+
+        .math-expr {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.85rem;
+            font-weight: bold;
+            color: var(--text-main);
+            background: #ffffff;
+            padding: 10px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .text-expr {
+            direction: rtl;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.75;
+        }
+
+        .shape-container {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .shape-container svg {
+            max-width: 100%;
+            height: auto;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f5f3ff;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-btn .math-opt {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .option-btn.correct {
+            background: #d1fae5 !important;
+            border-color: var(--success) !important;
+            animation: pulse 0.4s;
+        }
+
+        .option-btn.wrong {
+            background: #fee2e2 !important;
+            border-color: var(--danger) !important;
+            opacity: 0.75;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hint-btn {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .hint-btn:hover:not(:disabled) {
+            background: #fde68a;
+        }
+
+        .hint-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            display: none;
+        }
+
+        .feedback-box.hint {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+        }
+
+        .feedback-box.success {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+
+        .feedback-box.error {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .next-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            transition: background 0.2s;
+        }
+
+        .next-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .trophy {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 540px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            padding: 16px 10px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .restart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .restart-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .replay-same-btn {
+            background: #eef2ff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .replay-same-btn:hover {
+            background: #e0e7ff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <span style="font-weight: 700; color: var(--primary);">🧮 آزمایشگاه جبر</span>
+        <div class="top-actions">
+            <button class="icon-btn" id="homeBtn" onclick="goHome()" style="display: none;" title="بازگشت به صفحه اصلی">🏠 صفحه اصلی</button>
+            <button class="icon-btn" id="soundToggle" title="قطع/وصل صدا">🔊</button>
+        </div>
+    </div>
+
+    <div id="startScreen" class="screen active">
+        <h1 class="hero-title">قهرمان جبر شو!</h1>
+        <p class="hero-subtitle">ابتدا سطح بازی را انتخاب کن و سپس روی موضوع دلخواه بزن تا ۱۰ سوال با اعداد تصادفی جدید ساخته شود.</p>
+
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-title">🎯 سطح بازی را انتخاب کن:</span>
+                <span class="level-rule-hint" id="levelRuleSummary">پاسخ درست: ۵+ امتیاز | پاسخ غلط: ۱- امتیاز</span>
+            </div>
+            <div class="levels-grid">
+                <button type="button" class="level-btn active" data-level="easy" onclick="selectLevel('easy')">
+                    <span class="lvl-name">🌱 آسان</span>
+                    <span class="lvl-desc">اعداد کوچک • ۵+ امتیاز</span>
+                </button>
+                <button type="button" class="level-btn" data-level="medium" onclick="selectLevel('medium')">
+                    <span class="lvl-name">⚡ متوسط</span>
+                    <span class="lvl-desc">استاندارد • ۷+ امتیاز</span>
+                </button>
+                <button type="button" class="level-btn" data-level="hard" onclick="selectLevel('hard')">
+                    <span class="lvl-name">🔥 پیشرفته</span>
+                    <span class="lvl-desc">چالشی • ۱۰+ امتیاز</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="section-heading">📚 موضوعات آموزشی:</div>
+        <div class="topics-grid">
+            <div class="topic-card" onclick="startGame('applications')">
+                <span class="icon">📐</span>
+                <h3>کاربرد عبارت‌های جبری</h3>
+                <p>۱۰ سوال محیط و مساحت با رسم شکل و مسائل زندگی روزمره</p>
+            </div>
+
+            <div class="topic-card" onclick="startGame('likeTerms')">
+                <span class="icon">➕</span>
+                <h3>عبارات متشابه</h3>
+                <p>تشخیص و جمع و تفریق ۱۰ سوال جملات هم‌خانواده</p>
+            </div>
+
+            <div class="topic-card" onclick="startGame('evalValue')">
+                <span class="icon">🔢</span>
+                <h3>مقدار عددی</h3>
+                <p>۱۰ سوال جایگذاری عدد به جای متغیر و محاسبه حاصل</p>
+            </div>
+
+            <div class="topic-card" onclick="startGame('nthPattern')">
+                <span class="icon">🔗</span>
+                <h3>الگوی n ام</h3>
+                <p>۱۰ سوال رابطه جبری و جمله عمومی الگوهای عددی</p>
+            </div>
+
+            <div class="topic-card" onclick="startGame('simplifying')">
+                <span class="icon">✨</span>
+                <h3>ساده‌سازی عبارت جبری</h3>
+                <p>۱۰ سوال ضرب در پرانتز و ساده‌سازی عبارت‌های خطی</p>
+            </div>
+
+            <div class="topic-card" onclick="startGame('translation')">
+                <span class="icon">✍️</span>
+                <h3>تبدیل جملات فارسی به جبری</h3>
+                <p>۱۰ سوال نوشتن عبارت‌های کلامی به زبان ریاضی</p>
+            </div>
+
+            <div class="topic-card" onclick="startGame('equations')">
+                <span class="icon">⚖️</span>
+                <h3>معادله</h3>
+                <p>۱۰ سوال حل، انتخاب معادله با جواب داده شده و نوشتن معادله از مسئله</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <div class="badges-row">
+            <span class="topic-badge" id="currentTopicBadge">موضوع بازی</span>
+            <span class="level-badge" id="currentLevelBadge">سطح: آسان</span>
+        </div>
+
+        <div class="hud">
+            <div class="hud-item q-num-badge" id="questionCounterTop">سوال ۱ از ۱۰</div>
+            <div class="hud-item timer-badge">⏱️ <span id="timerDisplay">00:00</span></div>
+            <div class="hud-item score-badge">⭐ امتیاز: <span id="scoreDisplay">۰</span></div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-prompt" id="questionPrompt">صورت سوال</div>
+            <div class="math-expr" id="mathExpression">3x + 5x</div>
+            <div class="shape-container" id="shapeContainer" style="display: none;"></div>
+        </div>
+
+        <div class="options-grid" id="optionsContainer"></div>
+
+        <div class="controls-row">
+            <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 راهنمایی می‌خواهم</button>
+            <span style="font-size: 0.85rem; color: var(--text-muted);" id="hudRuleText">پاسخ درست: ۵+ | پاسخ غلط: ۱-</span>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">سوال بعدی ⬅️</button>
+    </div>
+
+    <div id="resultScreen" class="screen">
+        <div class="result-card">
+            <span class="trophy" id="trophyIcon">🏆</span>
+            <h2 id="resultTitle" style="font-size: 1.8rem; margin-bottom: 8px;">خسته نباشی قهرمان!</h2>
+            <p id="resultSubtitle" style="color: var(--text-muted);"></p>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-value" id="finalScore">۰</span>
+                    <span class="stat-label">امتیاز نهایی</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="finalTime">۰۰:۰۰</span>
+                    <span class="stat-label">زمان کل مرحله</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="wrongAttemptsCount">۰</span>
+                    <span class="stat-label">تعداد خطاها</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="replay-same-btn" onclick="replayCurrentTopic()">تمرین مجدد با اعداد جدید 🎲</button>
+                <button class="restart-btn" onclick="goHome()">انتخاب سطح یا موضوع دیگر 🔄</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const topicTitles = {
+        applications: "📐 کاربرد عبارت‌های جبری",
+        likeTerms: "➕ عبارات متشابه",
+        evalValue: "🔢 مقدار عددی عبارت جبری",
+        nthPattern: "🔗 الگوی n ام",
+        simplifying: "✨ ساده‌سازی عبارت جبری",
+        translation: "✍️ تبدیل جملات فارسی به جبری",
+        equations: "⚖️ معادله"
+    };
+
+    const levelConfig = {
+        easy: {
+            label: "آسان",
+            reward: 5,
+            penalty: 1,
+            maxCoef: 5,
+            maxVal: 6
+        },
+        medium: {
+            label: "متوسط",
+            reward: 7,
+            penalty: 1,
+            maxCoef: 7,
+            maxVal: 9
+        },
+        hard: {
+            label: "پیشرفته",
+            reward: 10,
+            penalty: 2,
+            maxCoef: 10,
+            maxVal: 14
+        }
+    };
+
+    let selectedLevel = 'easy';
+
+    function selectLevel(levelKey) {
+        if (!levelConfig[levelKey]) return;
+        selectedLevel = levelKey;
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.level === levelKey);
+        });
+        const cfg = levelConfig[levelKey];
+        document.getElementById('levelRuleSummary').textContent =
+            `پاسخ درست: ${toPersianDigits(cfg.reward)}+ امتیاز | پاسخ غلط: ${toPersianDigits(cfg.penalty)}- امتیاز`;
+    }
+
+    function randInt(min, max) {
+        if (max < min) return min;
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function fmtTerm(coef, variable, isFirst = true) {
+        if (coef === 0) return "";
+        const abs = Math.abs(coef);
+        const sign = coef < 0 ? (isFirst ? "-" : " - ") : (isFirst ? "" : " + ");
+        if (!variable) return `${sign}${abs}`;
+        const coefStr = abs === 1 ? "" : abs;
+        return `${sign}${coefStr}${variable}`;
+    }
+
+    function fmtBinomial(c1, v1, c2, v2) {
+        if (c1 === 0 && c2 === 0) return "0";
+        if (c1 === 0) return fmtTerm(c2, v2, true);
+        if (c2 === 0) return fmtTerm(c1, v1, true);
+        return fmtTerm(c1, v1, true) + fmtTerm(c2, v2, false);
+    }
+
+    function buildUniqueOptions(correctOpt, distractors) {
+        const set = new Set([correctOpt]);
+        for (const d of distractors) {
+            if (d && d !== correctOpt) set.add(d);
+            if (set.size === 4) break;
+        }
+        let fallback = 1;
+        while (set.size < 4) {
+            set.add(`${correctOpt} + ${fallback}`);
+            fallback++;
+        }
+        return Array.from(set);
+    }
+
+    function renderShapeSVG(shapeType, labels) {
+        if (shapeType === 'square') {
+            return `
+                <svg width="170" height="170" viewBox="0 0 170 170" aria-label="مربع">
+                    <text x="85" y="24" text-anchor="middle" font-family="Times New Roman, serif" font-size="20" font-weight="bold" fill="#1e293b">${labels.side}</text>
+                    <rect x="40" y="36" width="90" height="90" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="3.5" />
+                    <text x="85" y="152" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" font-weight="bold" fill="#64748b">مربع</text>
+                </svg>
+            `;
+        }
+        if (shapeType === 'rectangle') {
+            return `
+                <svg width="260" height="165" viewBox="0 0 260 165" aria-label="مستطیل">
+                    <text x="145" y="24" text-anchor="middle" font-family="Times New Roman, serif" font-size="20" font-weight="bold" fill="#1e293b">${labels.length}</text>
+                    <rect x="70" y="34" width="150" height="88" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5" />
+                    <text x="36" y="84" text-anchor="middle" font-family="Times New Roman, serif" font-size="20" font-weight="bold" fill="#1e293b">${labels.width}</text>
+                    <text x="145" y="148" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" font-weight="bold" fill="#64748b">مستطیل</text>
+                </svg>
+            `;
+        }
+        if (shapeType === 'triangle') {
+            return `
+                <svg width="200" height="175" viewBox="0 0 200 175" aria-label="مثلث متساوی‌الاضلاع">
+                    <polygon points="100,26 32,136 168,136" fill="#fef3c7" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" />
+                    <text x="42" y="80" text-anchor="middle" font-family="Times New Roman, serif" font-size="19" font-weight="bold" fill="#1e293b">${labels.side}</text>
+                    <text x="100" y="162" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" font-weight="bold" fill="#64748b">مثلث متساوی‌الاضلاع</text>
+                </svg>
+            `;
+        }
+        if (shapeType === 'triangle_area') {
+            return `
+                <svg width="240" height="185" viewBox="0 0 240 185" aria-label="مثلث با قاعده و ارتفاع">
+                    <polygon points="120,26 36,134 204,134" fill="#fef3c7" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" />
+                    <line x1="120" y1="26" x2="120" y2="134" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4" />
+                    <polyline points="120,124 130,124 130,134" fill="none" stroke="#dc2626" stroke-width="2" />
+                    <text x="158" y="86" text-anchor="start" font-family="Times New Roman, serif" font-size="18" font-weight="bold" fill="#dc2626">h = ${labels.height}</text>
+                    <text x="120" y="156" text-anchor="middle" font-family="Times New Roman, serif" font-size="18" font-weight="bold" fill="#1e293b">b = ${labels.base}</text>
+                    <text x="120" y="176" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12.5" font-weight="bold" fill="#64748b">مثلث (قاعده b و ارتفاع h)</text>
+                </svg>
+            `;
+        }
+        return '';
+    }
+
+    const persianNumberWords = {
+        2: "دو", 3: "سه", 4: "چهار", 5: "پنج", 6: "شش", 7: "هفت", 8: "هشت", 9: "نه", 10: "ده"
+    };
+
+    function wordFor(n) {
+        const clamped = Math.min(10, Math.max(2, n));
+        return persianNumberWords[clamped];
+    }
+
+    function generateQuestions(topicKey, levelKey = 'easy') {
+        const cfg = levelConfig[levelKey] || levelConfig.easy;
+        const mc = cfg.maxCoef;
+        const mv = cfg.maxVal;
+        const questions = [];
+
+        if (topicKey === 'applications') {
+            const sideSq1 = randInt(2, Math.min(7, mc));
+            const sqVar1 = pickRandom(['a', 'x']);
+            const sqLabel1 = fmtTerm(sideSq1, sqVar1, true);
+            const correctSqPerim1 = fmtTerm(4 * sideSq1, sqVar1, true);
+            questions.push({
+                prompt: "محیط مربع رسم‌شده زیر را به دست آورید:",
+                expr: "",
+                shapeSVG: renderShapeSVG('square', { side: sqLabel1 }),
+                options: buildUniqueOptions(correctSqPerim1, [
+                    fmtTerm(2 * sideSq1, sqVar1, true),
+                    fmtTerm(4 + sideSq1, sqVar1, true),
+                    `${4 * sideSq1}`
+                ]),
+                correct: 0,
+                hint: `مربع ۴ ضلع برابر دارد؛ محیط آن برابر ۴ × طول ضلع است: 4(${sqLabel1})`,
+                explanation: `محیط مربع برابر 4 × (${sqLabel1}) = ${correctSqPerim1} است.`
+            });
+
+            const wCoef2 = randInt(2, Math.min(5, mc)), lCoef2 = randInt(2, Math.min(5, mc)), addLen2 = randInt(2, mv);
+            const wLabel2 = fmtTerm(wCoef2, 'x', true);
+            const lLabel2 = fmtBinomial(lCoef2, 'x', addLen2, '');
+            const correctRectPerim2 = fmtBinomial(2 * (wCoef2 + lCoef2), 'x', 2 * addLen2, '');
+            questions.push({
+                prompt: "محیط مستطیل رسم‌شده زیر را به صورت ساده شده بنویسید:",
+                expr: "",
+                shapeSVG: renderShapeSVG('rectangle', { width: wLabel2, length: lLabel2 }),
+                options: buildUniqueOptions(correctRectPerim2, [
+                    fmtBinomial(wCoef2 + lCoef2, 'x', addLen2, ''),
+                    fmtBinomial(2 * (wCoef2 + lCoef2), 'x', addLen2, ''),
+                    fmtBinomial(wCoef2 * lCoef2, 'x', 2 * addLen2, '')
+                ]),
+                correct: 0,
+                hint: `محیط مستطیل برابر ۲ × (طول + عرض) است: 2(${lLabel2} + ${wLabel2})`,
+                explanation: `طول + عرض = ${fmtBinomial(wCoef2 + lCoef2, 'x', addLen2, '')} و ضرب در ۲ برابر ${correctRectPerim2} می‌شود.`
+            });
+
+            const multArea3 = randInt(2, Math.min(6, mc)), coefX3 = randInt(2, Math.min(5, mc)), constArea3 = randInt(1, mv);
+            const areaWidthLabel3 = `${multArea3}`;
+            const areaLengthLabel3 = fmtBinomial(coefX3, 'x', constArea3, '');
+            const correctArea3 = fmtBinomial(multArea3 * coefX3, 'x', multArea3 * constArea3, '');
+            questions.push({
+                prompt: "مساحت مستطیل رسم‌شده زیر کدام است؟",
+                expr: "",
+                shapeSVG: renderShapeSVG('rectangle', { width: areaWidthLabel3, length: areaLengthLabel3 }),
+                options: buildUniqueOptions(correctArea3, [
+                    fmtBinomial(multArea3 * coefX3, 'x', constArea3, ''),
+                    fmtBinomial(coefX3, 'x', multArea3 * constArea3, ''),
+                    fmtBinomial(multArea3 + coefX3, 'x', constArea3, '')
+                ]),
+                correct: 0,
+                hint: `مساحت مستطیل برابر طول × عرض است: ${multArea3}(${areaLengthLabel3})`,
+                explanation: `${multArea3} × (${areaLengthLabel3}) = ${correctArea3}.`
+            });
+
+            const triCoef4 = randInt(2, Math.min(6, mc));
+            const triLabel4 = fmtTerm(triCoef4, 'x', true);
+            const correctTriPerim4 = fmtTerm(3 * triCoef4, 'x', true);
+            questions.push({
+                prompt: "محیط مثلث متساوی‌الاضلاع رسم‌شده زیر کدام است؟",
+                expr: "",
+                shapeSVG: renderShapeSVG('triangle', { side: triLabel4 }),
+                options: buildUniqueOptions(correctTriPerim4, [
+                    triLabel4,
+                    fmtTerm(2 * triCoef4, 'x', true),
+                    `${3 * triCoef4}`
+                ]),
+                correct: 0,
+                hint: `مثلث متساوی‌الاضلاع ۳ ضلع مساوی دارد؛ محیط آن برابر ۳ × طول ضلع است.`,
+                explanation: `محیط مثلث متساوی‌الاضلاع برابر 3 × (${triLabel4}) = ${correctTriPerim4} است.`
+            });
+
+            const hHalf5 = randInt(2, Math.min(6, mc));
+            const h5 = hHalf5 * 2;
+            const bCoef5 = randInt(2, Math.min(5, mc)), bConst5 = randInt(2, mv);
+            const baseLabel5 = fmtBinomial(bCoef5, 'x', bConst5, '');
+            const areaTri5 = fmtBinomial(hHalf5 * bCoef5, 'x', hHalf5 * bConst5, '');
+            questions.push({
+                prompt: "با توجه به قاعده (b) و ارتفاع (h) مشخص‌شده روی مثلث، مساحت آن کدام است؟",
+                expr: "",
+                shapeSVG: renderShapeSVG('triangle_area', { base: baseLabel5, height: `${h5}` }),
+                options: buildUniqueOptions(areaTri5, [
+                    fmtBinomial(h5 * bCoef5, 'x', h5 * bConst5, ''),
+                    fmtBinomial(hHalf5 * bCoef5, 'x', bConst5, ''),
+                    fmtBinomial(bCoef5, 'x', hHalf5 * bConst5, '')
+                ]),
+                correct: 0,
+                hint: `مساحت مثلث برابر (قاعده × ارتفاع) ÷ ۲ است؛ ابتدا ${h5} ÷ 2 = ${hHalf5} را در (${baseLabel5}) ضرب کن.`,
+                explanation: `مساحت = (${h5} × (${baseLabel5})) ÷ 2 = ${hHalf5}(${baseLabel5}) = ${areaTri5}.`
+            });
+
+            const hHalf6 = randInt(2, Math.min(6, mc));
+            const h6 = hHalf6 * 2;
+            const bCoef6 = randInt(2, Math.min(4, mc)), bConst6 = randInt(1, mv);
+            const baseLabel6 = fmtBinomial(bCoef6, 'a', bConst6, '');
+            const areaTri6 = fmtBinomial(hHalf6 * bCoef6, 'a', hHalf6 * bConst6, '');
+            questions.push({
+                prompt: "مساحت مثلث زیر را با توجه به قاعده و ارتفاع آن به دست آورید:",
+                expr: "",
+                shapeSVG: renderShapeSVG('triangle_area', { base: baseLabel6, height: `${h6}` }),
+                options: buildUniqueOptions(areaTri6, [
+                    fmtBinomial(h6 * bCoef6, 'a', h6 * bConst6, ''),
+                    fmtBinomial(hHalf6 * bCoef6, 'a', bConst6, ''),
+                    fmtBinomial(h6 + bCoef6, 'a', bConst6, '')
+                ]),
+                correct: 0,
+                hint: `(قاعده × ارتفاع) ÷ 2 = (${h6} ÷ 2) × (${baseLabel6}) = ${hHalf6}(${baseLabel6})`,
+                explanation: `(${h6} × (${baseLabel6})) ÷ 2 = ${hHalf6}(${baseLabel6}) = ${areaTri6}.`
+            });
+
+            const itemPairs7 = [
+                ["سیب", "پرتغال"],
+                ["مداد", "دفتر"],
+                ["موز", "خیار"],
+                ["کیوی", "انار"]
+            ];
+            const [itemA7, itemB7] = pickRandom(itemPairs7);
+            const priceA7 = randInt(2, mv) * 1000 + (levelKey === 'hard' ? 500 : 0);
+            const priceB7 = randInt(3, mv + 1) * 1000 + (levelKey === 'hard' ? 500 : 0);
+            const correctBuy7 = `${priceA7}a + ${priceB7}b`;
+            questions.push({
+                prompt: "هزینه خرید را به صورت عبارت جبری بنویسید:",
+                expr: `قیمت ${itemA7} هر کیلو ${toPersianDigits(priceA7)} و ${itemB7} ${toPersianDigits(priceB7)} تومان است. هزینه خرید برای a کیلو ${itemA7} و b کیلو ${itemB7} چیست؟`,
+                isText: true,
+                options: buildUniqueOptions(correctBuy7, [
+                    `${priceA7 + priceB7}(a + b)`,
+                    `${priceA7}b + ${priceB7}a`,
+                    `${priceA7}a - ${priceB7}b`
+                ]),
+                correct: 0,
+                hint: `مقدار خرید هر کالا را در قیمت واحد آن ضرب کن و با هم جمع کن.`,
+                explanation: `هزینه ${itemA7} می‌شود ${priceA7}a و هزینه ${itemB7} می‌شود ${priceB7}b؛ پس جمع آن ${correctBuy7} تومان است.`
+            });
+
+            const wCoef8 = randInt(2, mc), lCoef8 = randInt(1, Math.min(4, mc)), addLen8 = randInt(2, mv);
+            const wLabel8 = fmtTerm(wCoef8, 'a', true);
+            const lLabel8 = fmtBinomial(lCoef8, 'a', addLen8, '');
+            const correctRectPerim8 = fmtBinomial(2 * (wCoef8 + lCoef8), 'a', 2 * addLen8, '');
+            questions.push({
+                prompt: "محیط ساده شده مستطیل زیر را بیابید:",
+                expr: "",
+                shapeSVG: renderShapeSVG('rectangle', { width: wLabel8, length: lLabel8 }),
+                options: buildUniqueOptions(correctRectPerim8, [
+                    fmtBinomial(wCoef8 + lCoef8, 'a', 2 * addLen8, ''),
+                    fmtBinomial(2 * (wCoef8 + lCoef8), 'a', addLen8, ''),
+                    fmtBinomial(wCoef8 + lCoef8, 'a', addLen8, '')
+                ]),
+                correct: 0,
+                hint: `محیط مستطیل برابر ۲ × (طول + عرض) است.`,
+                explanation: `2(${lLabel8} + ${wLabel8}) = ${correctRectPerim8}.`
+            });
+
+            const multArea9 = randInt(2, mc), coefA9 = randInt(2, Math.min(5, mc)), constArea9 = randInt(2, mv);
+            const areaW9 = `${multArea9}`;
+            const areaL9 = fmtBinomial(coefA9, 'a', constArea9, '');
+            const correctArea9 = fmtBinomial(multArea9 * coefA9, 'a', multArea9 * constArea9, '');
+            questions.push({
+                prompt: "مساحت مستطیل شکل زیر کدام گزینه است؟",
+                expr: "",
+                shapeSVG: renderShapeSVG('rectangle', { width: areaW9, length: areaL9 }),
+                options: buildUniqueOptions(correctArea9, [
+                    fmtBinomial(multArea9 * coefA9, 'a', constArea9, ''),
+                    fmtBinomial(coefA9, 'a', multArea9 * constArea9, ''),
+                    fmtBinomial(multArea9 + coefA9, 'a', multArea9 * constArea9, '')
+                ]),
+                correct: 0,
+                hint: `${multArea9} را در هر دو جمله طول ضرب کن.`,
+                explanation: `${multArea9}(${areaL9}) = ${correctArea9}.`
+            });
+
+            const baseFee10 = randInt(10, 15 + mc * 2) * 1000, perKm10 = randInt(3, mc) * 1000;
+            const correctTaxi10 = `${baseFee10} + ${perKm10}x`;
+            questions.push({
+                prompt: "کرایه سفر را به صورت عبارت جبری بنویسید:",
+                expr: `ورودی تاکسی ${toPersianDigits(baseFee10)} تومان و به ازای هر کیلومتر (x) ${toPersianDigits(perKm10)} تومان دریافت می‌شود.`,
+                isText: true,
+                options: buildUniqueOptions(correctTaxi10, [
+                    `${baseFee10 + perKm10}x`,
+                    `${baseFee10}x + ${perKm10}`,
+                    `${perKm10}(x + ${baseFee10})`
+                ]),
+                correct: 0,
+                hint: `ورودی ثابت است و مبلغ ${toPersianDigits(perKm10)} تومان در تعداد کیلومتر (x) ضرب می‌شود.`,
+                explanation: `کرایه کل برابر ورودی ثابت به علاوه هزینه مسافت است: ${correctTaxi10} تومان.`
+            });
+        } else if (topicKey === 'likeTerms') {
+            const v1 = pickRandom(['x', 'y', 'a', 'm']);
+            const others1 = ['x', 'y', 'a', 'm', 'n'].filter(v => v !== v1);
+            const c1 = randInt(2, mc);
+            const c2 = -randInt(2, mc);
+            const correct1 = fmtTerm(c2, v1, true);
+            questions.push({
+                prompt: `کدام یک از جملات زیر با جمله ${fmtTerm(c1, v1, true)} متشابه است؟`,
+                expr: fmtTerm(c1, v1, true),
+                options: buildUniqueOptions(correct1, [
+                    fmtTerm(c1, others1[0], true),
+                    `${c1}`,
+                    fmtTerm(c1, v1 + others1[1], true)
+                ]),
+                correct: 0,
+                hint: "جملات متشابه قسمت حرفی (متغیر) کاملاً یکسانی دارند و فقط ضریب عددی آن‌ها فرق می‌کند.",
+                explanation: `جمله ${correct1} مانند ${fmtTerm(c1, v1, true)} دارای متغیر ${v1} است، پس متشابه هستند.`
+            });
+
+            const v2 = pickRandom(['x', 'a', 'y']);
+            const a2 = randInt(3, mc), b2 = randInt(2, mc), c2Sub = randInt(1, Math.max(1, a2 + b2 - 2));
+            const res2 = a2 + b2 - c2Sub;
+            const correct2 = fmtTerm(res2, v2, true);
+            questions.push({
+                prompt: "حاصل جمع و تفریق جملات متشابه زیر کدام است؟",
+                expr: `${fmtTerm(a2, v2, true)} + ${fmtTerm(b2, v2, true)} - ${fmtTerm(c2Sub, v2, true)}`,
+                options: buildUniqueOptions(correct2, [
+                    fmtTerm(a2 + b2 + c2Sub, v2, true),
+                    `${res2}`,
+                    fmtTerm(res2 + 2, v2, true)
+                ]),
+                correct: 0,
+                hint: `ضریب‌های عددی را با هم جمع و تفریق کن: (${a2} + ${b2} - ${c2Sub})`,
+                explanation: `${a2} + ${b2} - ${c2Sub} = ${res2} و متغیر ${v2} را کنار آن قرار می‌دهیم: ${correct2}.`
+            });
+
+            const pair3 = pickRandom([['a', 'b'], ['x', 'y'], ['m', 'n']]);
+            const x1 = randInt(4, mc), x2 = randInt(2, Math.max(2, x1 - 1));
+            const y1 = randInt(2, mc), y2 = randInt(2, mc);
+            const rx3 = x1 - x2, ry3 = y1 + y2;
+            const correct3 = fmtBinomial(rx3, pair3[0], ry3, pair3[1]);
+            questions.push({
+                prompt: "با دسته‌بندی جملات متشابه، حاصل عبارت زیر را بیابید:",
+                expr: `${fmtTerm(x1, pair3[0], true)}${fmtTerm(y1, pair3[1], false)}${fmtTerm(-x2, pair3[0], false)}${fmtTerm(y2, pair3[1], false)}`,
+                options: buildUniqueOptions(correct3, [
+                    fmtTerm(rx3 + ry3, pair3[0] + pair3[1], true),
+                    fmtBinomial(x1 + x2, pair3[0], ry3, pair3[1]),
+                    fmtBinomial(rx3, pair3[0], y1 - y2, pair3[1])
+                ]),
+                correct: 0,
+                hint: `جملات دارای ${pair3[0]} را با هم و جملات دارای ${pair3[1]} را جداگانه ساده کن.`,
+                explanation: `(${x1}${pair3[0]} - ${x2}${pair3[0]}) = ${fmtTerm(rx3, pair3[0], true)} و (${y1}${pair3[1]} + ${y2}${pair3[1]}) = ${fmtTerm(ry3, pair3[1], true)} پس پاسخ ${correct3} است.`
+            });
+
+            const v4 = pickRandom(['y', 'k', 'm']);
+            const n1 = -randInt(4, mc), n2 = randInt(2, mc), n3 = -randInt(1, Math.max(1, mc - 1));
+            const res4 = n1 + n2 + n3;
+            const correct4 = fmtTerm(res4, v4, true);
+            questions.push({
+                prompt: "حاصل عبارت زیر کدام گزینه است؟",
+                expr: `${fmtTerm(n1, v4, true)}${fmtTerm(n2, v4, false)}${fmtTerm(n3, v4, false)}`,
+                options: buildUniqueOptions(correct4, [
+                    fmtTerm(res4 + 2, v4, true),
+                    fmtTerm(Math.abs(res4), v4, true),
+                    fmtTerm(n1 - n2 + n3, v4, true)
+                ]),
+                correct: 0,
+                hint: `ضرایب عددی را با دقت به علامت‌ها جمع کن: (${n1} + ${n2} ${n3})`,
+                explanation: `${n1} + ${n2} ${n3} = ${res4}؛ بنابراین پاسخ ${correct4} می‌شود.`
+            });
+
+            const p5 = pickRandom([['x', 'y'], ['a', 'b'], ['p', 'q']]);
+            const c5 = randInt(2, mc);
+            const correct5 = `${c5}${p5[0]} , ${c5}${p5[1]}`;
+            questions.push({
+                prompt: "کدام جفت جمله زیر متشابه نیستند؟",
+                expr: "تشخیص جملات غیرمتشابه",
+                options: buildUniqueOptions(correct5, [
+                    `-${randInt(2,mc)}${p5[0]} , ${randInt(3,mc)}${p5[0]}`,
+                    `${randInt(2,mc)}${p5[0]}${p5[1]} , -${p5[1]}${p5[0]}`,
+                    `${randInt(2,mc)}${p5[1]} , ${p5[1]}`
+                ]),
+                correct: 0,
+                hint: "قسمت حرفی آن‌ها را مقایسه کن؛ در کدام گزینه متغیرها متفاوت هستند؟",
+                explanation: `در ${correct5} متغیرها متفاوت هستند (${p5[0]} و ${p5[1]})، بنابراین متشابه نیستند.`
+            });
+
+            const v6 = pickRandom(['x', 'a']);
+            const c6 = randInt(2, mc);
+            const correct6 = fmtTerm(-c6, v6, true);
+            questions.push({
+                prompt: `کدام جمله با جمله ${fmtTerm(c6, v6, true)} متشابه است؟`,
+                expr: fmtTerm(c6, v6, true),
+                options: buildUniqueOptions(correct6, [
+                    `${c6}${v6 === 'x' ? 'y' : 'b'}`,
+                    `${c6}`,
+                    `${c6}m`
+                ]),
+                correct: 0,
+                hint: `عبارت متشابه باید دقیقاً همان متغیر ${v6} را داشته باشد.`,
+                explanation: `${correct6} متغیر ${v6} دارد و با ${fmtTerm(c6, v6, true)} متشابه است.`
+            });
+
+            const v7 = pickRandom(['m', 'n', 'k']);
+            const a7 = randInt(4, mc), b7 = randInt(2, mc), d7 = randInt(1, mc);
+            const res7 = a7 - b7 + d7;
+            const correct7 = fmtTerm(res7, v7, true);
+            questions.push({
+                prompt: "عبارت متشابه زیر را ساده کنید:",
+                expr: `${fmtTerm(a7, v7, true)} - ${fmtTerm(b7, v7, true)} + ${fmtTerm(d7, v7, true)}`,
+                options: buildUniqueOptions(correct7, [
+                    fmtTerm(a7 + b7 + d7, v7, true),
+                    fmtTerm(a7 - b7 - d7, v7, true),
+                    `${res7}`
+                ]),
+                correct: 0,
+                hint: `ابتدا ${a7} - ${b7} را حساب کن و سپس با ${d7} جمع کن.`,
+                explanation: `${a7} - ${b7} + ${d7} = ${res7}؛ پس حاصل ${correct7} است.`
+            });
+
+            const pair8 = pickRandom([['x', 'y'], ['a', 'b']]);
+            const x8a = randInt(3, mc), x8b = randInt(2, mc);
+            const y8a = randInt(4, mc), y8b = randInt(1, Math.max(1, y8a - 1));
+            const correct8 = fmtBinomial(x8a + x8b, pair8[0], y8a - y8b, pair8[1]);
+            questions.push({
+                prompt: "حاصل ساده‌سازی جملات متشابه زیر کدام است؟",
+                expr: `${fmtTerm(x8a, pair8[0], true)}${fmtTerm(y8a, pair8[1], false)}${fmtTerm(x8b, pair8[0], false)}${fmtTerm(-y8b, pair8[1], false)}`,
+                options: buildUniqueOptions(correct8, [
+                    fmtBinomial(x8a - x8b, pair8[0], y8a - y8b, pair8[1]),
+                    fmtBinomial(x8a + x8b, pair8[0], y8a + y8b, pair8[1]),
+                    fmtTerm(x8a + x8b + y8a - y8b, pair8[0], true)
+                ]),
+                correct: 0,
+                hint: `ضرایب ${pair8[0]} را با هم و ضرایب ${pair8[1]} را با هم جمع و تفریق کن.`,
+                explanation: `(${x8a} + ${x8b})${pair8[0]} + (${y8a} - ${y8b})${pair8[1]} = ${correct8}.`
+            });
+
+            const v9 = pickRandom(['x', 'y', 'a']);
+            const c9a = -randInt(2, mc), c9b = -randInt(2, mc);
+            const correct9 = fmtTerm(c9a + c9b, v9, true);
+            questions.push({
+                prompt: "حاصل جمع دو جمله منفی و متشابه زیر چیست؟",
+                expr: `(${fmtTerm(c9a, v9, true)}) + (${fmtTerm(c9b, v9, true)})`,
+                options: buildUniqueOptions(correct9, [
+                    fmtTerm(Math.abs(c9a + c9b), v9, true),
+                    fmtTerm(c9a - c9b, v9, true),
+                    `${c9a + c9b}`
+                ]),
+                correct: 0,
+                hint: "جمع دو عدد منفی، عددی منفی‌تر می‌دهد.",
+                explanation: `${c9a} + (${c9b}) = ${c9a + c9b}؛ پس پاسخ ${correct9} است.`
+            });
+
+            const p10 = pickRandom([['a', 'b'], ['x', 'y']]);
+            const c10 = randInt(2, mc);
+            const correct10 = `${c10}${p10[0]} , ${c10}${p10[1]}`;
+            questions.push({
+                prompt: "کدام گزینه نشان‌دهنده جملات غیرمتشابه است؟",
+                expr: "جملات غیرمتشابه را بیابید",
+                options: buildUniqueOptions(correct10, [
+                    `${randInt(2,mc)}${p10[0]} , ${randInt(2,mc)}${p10[0]}`,
+                    `${randInt(2,mc)}${p10[1]} , -${randInt(1,mc)}${p10[1]}`,
+                    `${c10}${p10[0]}${p10[1]} , ${randInt(2,mc)}${p10[1]}${p10[0]}`
+                ]),
+                correct: 0,
+                hint: "جملاتی که متغیر یکسان نداشته باشند متشابه نیستند.",
+                explanation: `در ${correct10} متغیرها با هم فرق دارند (${p10[0]} و ${p10[1]}).`
+            });
+        } else if (topicKey === 'evalValue') {
+            const pairsImg1 = [['a', 'b'], ['x', 'y'], ['m', 'n']];
+            const [vOut1, vIn1] = pickRandom(pairsImg1);
+            const coefIn1 = randInt(2, Math.min(5, mc));
+            const valOut1 = pickRandom([-4, -3, -2, 2, 3, 4]);
+            const valIn1 = randInt(1, mv);
+            const inside1 = coefIn1 * valIn1 - valOut1;
+            const ans1 = valOut1 * inside1;
+            questions.push({
+                prompt: `مقدار عددی عبارت زیر را به ازای ${vIn1} = ${toPersianDigits(valIn1)} و ${vOut1} = ${valOut1 < 0 ? '-' + toPersianDigits(Math.abs(valOut1)) : toPersianDigits(valOut1)} به دست آورید:`,
+                expr: `${vOut1}(${coefIn1}${vIn1} - ${vOut1}) =`,
+                options: buildUniqueOptions(`${ans1}`, [
+                    `${valOut1 * (coefIn1 * valIn1 + valOut1)}`,
+                    `${inside1}`,
+                    `${ans1 + valOut1 * 2}`
+                ]),
+                correct: 0,
+                hint: `ابتدا داخل پرانتز را با جایگذاری ${vIn1} و ${vOut1} حساب کن (${coefIn1}×${valIn1} - (${valOut1}) = ${inside1}) و سپس در ${vOut1} ضرب کن.`,
+                explanation: `${vOut1}(${coefIn1}${vIn1} - ${vOut1}) = (${valOut1})(${coefIn1}×${valIn1} - (${valOut1})) = (${valOut1})(${inside1}) = ${ans1}.`
+            });
+
+            const pairsImg2 = [['x', 'y'], ['a', 'b']];
+            const [vOut2, vIn2] = pickRandom(pairsImg2);
+            const coefIn2 = randInt(2, Math.min(5, mc));
+            const valOut2 = pickRandom([-3, -2, 2, 3, 4]);
+            const valIn2 = pickRandom([-3, -2, 2, 3, 4]);
+            const inside2 = coefIn2 * valIn2 + valOut2;
+            const ans2 = valOut2 * inside2;
+            questions.push({
+                prompt: `مقدار عددی عبارت زیر را به ازای ${vIn2} = ${valIn2 < 0 ? '-' + toPersianDigits(Math.abs(valIn2)) : toPersianDigits(valIn2)} و ${vOut2} = ${valOut2 < 0 ? '-' + toPersianDigits(Math.abs(valOut2)) : toPersianDigits(valOut2)} به دست آورید:`,
+                expr: `${vOut2}(${coefIn2}${vIn2} + ${vOut2}) =`,
+                options: buildUniqueOptions(`${ans2}`, [
+                    `${valOut2 * (coefIn2 * valIn2 - valOut2)}`,
+                    `${inside2}`,
+                    `${ans2 - valOut2 * 2}`
+                ]),
+                correct: 0,
+                hint: `ابتدا مقدار داخل پرانتز (${coefIn2}×(${valIn2}) + (${valOut2}) = ${inside2}) را بیاب و بعد در ${valOut2} ضرب کن.`,
+                explanation: `(${valOut2})(${coefIn2}×(${valIn2}) + (${valOut2})) = (${valOut2})(${inside2}) = ${ans2}.`
+            });
+
+            const v3 = pickRandom(['x', 'a', 'n']);
+            const a3 = randInt(2, mc), b3 = randInt(2, mv), xVal3 = randInt(2, Math.min(6, mv));
+            const ans3 = a3 * xVal3 + b3;
+            questions.push({
+                prompt: `مقدار عددی عبارت زیر به ازای ${v3} = ${xVal3} چیست؟`,
+                expr: `${a3}${v3} + ${b3}`,
+                options: buildUniqueOptions(`${ans3}`, [
+                    `${a3 + xVal3 + b3}`,
+                    `${a3 * (xVal3 + b3)}`,
+                    `${ans3 + 3}`
+                ]),
+                correct: 0,
+                hint: `به جای متغیر ${v3} عدد ${xVal3} را قرار بده و ابتدا ضرب را انجام بده.`,
+                explanation: `با جایگذاری ${v3} = ${xVal3} داریم: ${a3}(${xVal3}) + ${b3} = ${a3 * xVal3} + ${b3} = ${ans3}.`
+            });
+
+            const v4 = pickRandom(['a', 'x', 'm']);
+            const a4 = randInt(2, mc), xVal4 = -randInt(2, Math.min(5, mc)), b4 = randInt(8, 10 + mv);
+            const ans4 = a4 * xVal4 + b4;
+            questions.push({
+                prompt: `اگر ${v4} = ${xVal4} باشد، مقدار عددی عبارت زیر کدام است؟`,
+                expr: `${a4}${v4} + ${b4}`,
+                options: buildUniqueOptions(`${ans4}`, [
+                    `${Math.abs(a4 * xVal4) + b4}`,
+                    `${ans4 - 4}`,
+                    `${-ans4}`
+                ]),
+                correct: 0,
+                hint: `ابتدا ${a4} را در ${xVal4} ضرب کن (می‌شود ${a4 * xVal4}) و سپس با ${b4} جمع کن.`,
+                explanation: `${a4}(${xVal4}) + ${b4} = ${a4 * xVal4} + ${b4} = ${ans4}.`
+            });
+
+            const a5 = randInt(2, mc), b5 = randInt(2, mc), xVal5 = randInt(2, Math.min(6, mv)), yVal5 = -randInt(1, Math.min(5, mv));
+            const ans5 = a5 * xVal5 - b5 * yVal5;
+            questions.push({
+                prompt: `مقدار عبارت زیر به ازای x = ${xVal5} و y = ${yVal5} چیست؟`,
+                expr: `${a5}x - ${b5}y`,
+                options: buildUniqueOptions(`${ans5}`, [
+                    `${a5 * xVal5 + b5 * yVal5}`,
+                    `${ans5 - 4}`,
+                    `${a5 * xVal5 - Math.abs(yVal5)}`
+                ]),
+                correct: 0,
+                hint: `دقت کن که منفی در منفی (-${b5} × ${yVal5}) حاصل مثبت (+${-b5 * yVal5}) دارد.`,
+                explanation: `${a5}(${xVal5}) - ${b5}(${yVal5}) = ${a5 * xVal5} + ${-b5 * yVal5} = ${ans5}.`
+            });
+
+            const v6 = pickRandom(['m', 'x', 'y']);
+            const a6 = randInt(2, mc), mVal6 = -randInt(2, Math.min(5, mc)), b6 = randInt(2, mv);
+            const ans6 = (-a6) * mVal6 - b6;
+            questions.push({
+                prompt: `به ازای ${v6} = ${mVal6}، حاصل عبارت زیر را به دست آورید:`,
+                expr: `-${a6}${v6} - ${b6}`,
+                options: buildUniqueOptions(`${ans6}`, [
+                    `${a6 * mVal6 - b6}`,
+                    `${ans6 + b6 * 2}`,
+                    `${-ans6}`
+                ]),
+                correct: 0,
+                hint: `حاصل‌ضرب دو عدد منفی (-${a6} در ${mVal6}) مثبت می‌شود (+${(-a6) * mVal6}).`,
+                explanation: `-${a6}(${mVal6}) - ${b6} = ${(-a6) * mVal6} - ${b6} = ${ans6}.`
+            });
+
+            const a7 = randInt(2, mc), b7 = randInt(2, mc), xVal7 = randInt(2, Math.min(6, mv)), yVal7 = randInt(1, Math.min(5, mv));
+            const ans7 = a7 * xVal7 + b7 * yVal7;
+            questions.push({
+                prompt: `اگر a = ${xVal7} و b = ${yVal7} باشد، حاصل عبارت زیر کدام است؟`,
+                expr: `${a7}a + ${b7}b`,
+                options: buildUniqueOptions(`${ans7}`, [
+                    `${(a7 + b7) * (xVal7 + yVal7)}`,
+                    `${a7 * yVal7 + b7 * xVal7}`,
+                    `${ans7 + 5}`
+                ]),
+                correct: 0,
+                hint: `به جای a عدد ${xVal7} و به جای b عدد ${yVal7} را قرار بده.`,
+                explanation: `${a7}(${xVal7}) + ${b7}(${yVal7}) = ${a7 * xVal7} + ${b7 * yVal7} = ${ans7}.`
+            });
+
+            const mult8 = randInt(2, Math.min(5, mc)), xVal8 = randInt(2, mv), add8 = randInt(2, mv);
+            const ans8 = mult8 * (xVal8 + add8);
+            questions.push({
+                prompt: `مقدار عددی عبارت زیر به ازای x = ${xVal8} چیست؟`,
+                expr: `${mult8}(x + ${add8})`,
+                options: buildUniqueOptions(`${ans8}`, [
+                    `${mult8 * xVal8 + add8}`,
+                    `${ans8 - mult8}`,
+                    `${xVal8 + add8}`
+                ]),
+                correct: 0,
+                hint: `ابتدا داخل پرانتز را جمع کن (${xVal8} + ${add8}) و سپس در ${mult8} ضرب کن.`,
+                explanation: `${mult8}(${xVal8} + ${add8}) = ${mult8} × ${xVal8 + add8} = ${ans8}.`
+            });
+
+            const mult9 = randInt(2, Math.min(5, mc)), xVal9 = randInt(6, 6 + mv), sub9 = randInt(2, 5);
+            const ans9 = mult9 * (xVal9 - sub9);
+            questions.push({
+                prompt: `به ازای x = ${xVal9} مقدار عبارت زیر کدام است؟`,
+                expr: `${mult9}(x - ${sub9})`,
+                options: buildUniqueOptions(`${ans9}`, [
+                    `${mult9 * xVal9 - sub9}`,
+                    `${ans9 + mult9 * 2}`,
+                    `${xVal9 - sub9}`
+                ]),
+                correct: 0,
+                hint: `ابتدا ${xVal9} - ${sub9} را حساب کن و سپس در ${mult9} ضرب کن.`,
+                explanation: `${mult9}(${xVal9} - ${sub9}) = ${mult9} × ${xVal9 - sub9} = ${ans9}.`
+            });
+
+            const xVal10 = randInt(2, Math.min(6, mv)), c10 = randInt(12, 14 + mv), k10 = randInt(2, Math.min(5, mc));
+            const ans10 = c10 - k10 * xVal10;
+            questions.push({
+                prompt: `اگر x = ${xVal10} باشد، حاصل عبارت زیر چیست؟`,
+                expr: `${c10} - ${k10}x`,
+                options: buildUniqueOptions(`${ans10}`, [
+                    `${c10 + k10 * xVal10}`,
+                    `${Math.abs(ans10)}`,
+                    `${ans10 + 3}`
+                ]),
+                correct: 0,
+                hint: `ابتدا ${k10} × ${xVal10} را حساب کن و از ${c10} کم کن.`,
+                explanation: `${c10} - ${k10}(${xVal10}) = ${c10} - ${k10 * xVal10} = ${ans10}.`
+            });
+        } else if (topicKey === 'nthPattern') {
+            const k1 = randInt(2, mc);
+            const seq1 = [k1, k1 * 2, k1 * 3, k1 * 4].join(' , ');
+            questions.push({
+                prompt: "جمله n ام الگوی عددی روبه‌رو کدام است؟",
+                expr: `${seq1} , ...`,
+                options: buildUniqueOptions(`${k1}n`, [
+                    `n + ${k1}`,
+                    `${k1}n + 1`,
+                    `${k1 + 1}n`
+                ]),
+                correct: 0,
+                hint: `اعداد این الگو مضرب‌های عدد ${k1} هستند (${k1}×۱، ${k1}×۲، ${k1}×۳ و ...).`,
+                explanation: `هر جمله ${k1} برابر شماره شکل (n) است؛ پس رابطه عمومی ${k1}n می‌شود.`
+            });
+
+            const k2 = randInt(2, Math.min(7, mc)), b2 = randInt(1, mv);
+            const seq2 = [k2 + b2, k2 * 2 + b2, k2 * 3 + b2, k2 * 4 + b2].join(' , ');
+            const correct2 = `${k2}n + ${b2}`;
+            questions.push({
+                prompt: "رابطه جمله n ام الگوی زیر را پیدا کنید:",
+                expr: `${seq2} , ...`,
+                options: buildUniqueOptions(correct2, [
+                    `${k2 + b2}n`,
+                    `${k2}n - ${b2}`,
+                    `n + ${k2 + b2 - 1}`
+                ]),
+                correct: 0,
+                hint: `الگو ${k2} تا ${k2} تا زیاد می‌شود (پس ${k2}n دارد)؛ با جایگذاری n=1 عدد اول یعنی ${k2 + b2} به دست می‌آید.`,
+                explanation: `چون ${k2} واحد اضافه می‌شود ضریب n عدد ${k2} است. برای n=1 داریم ${k2}(1) + ${b2} = ${k2 + b2}.`
+            });
+
+            const k3 = randInt(3, Math.min(8, mc)), b3 = randInt(1, k3 - 1);
+            const seq3 = [k3 - b3, k3 * 2 - b3, k3 * 3 - b3, k3 * 4 - b3].join(' , ');
+            const correct3 = `${k3}n - ${b3}`;
+            questions.push({
+                prompt: "در الگوی زیر، جمله n ام کدام گزینه است؟",
+                expr: `${seq3} , ...`,
+                options: buildUniqueOptions(correct3, [
+                    `${k3}n + ${b3}`,
+                    `${k3 - b3}n`,
+                    `${k3 + 1}n - ${b3}`
+                ]),
+                correct: 0,
+                hint: `فاصله بین جمله‌ها ${k3} واحد است (${k3}n)؛ به جای n عدد 1 بگذار تا به جمله اول (${k3 - b3}) برسی.`,
+                explanation: `الگو ${k3} تا ${k3} تا رشد می‌کند پس ${k3}n دارد و ${k3}(1) - ${b3} = ${k3 - b3}؛ بنابراین ${correct3} درست است.`
+            });
+
+            const k4 = randInt(2, Math.min(6, mc)), b4 = randInt(1, mv), targetN4 = pickRandom([6, 8, 10, 12]);
+            const ans4 = k4 * targetN4 + b4;
+            questions.push({
+                prompt: `اگر جمله n ام یک الگو برابر ${k4}n + ${b4} باشد، جمله ${targetN4} ام آن کدام است؟`,
+                expr: `${k4}n + ${b4}   (n = ${targetN4})`,
+                options: buildUniqueOptions(`${ans4}`, [
+                    `${k4 * targetN4}`,
+                    `${ans4 + k4}`,
+                    `${(k4 + b4) * targetN4}`
+                ]),
+                correct: 0,
+                hint: `به جای n عدد ${targetN4} را در فرمول ${k4}n + ${b4} قرار بده.`,
+                explanation: `${k4}(${targetN4}) + ${b4} = ${k4 * targetN4} + ${b4} = ${ans4}.`
+            });
+
+            const k5 = randInt(3, Math.min(8, mc)), b5 = randInt(2, mv);
+            const seq5 = [k5 + b5, k5 * 2 + b5, k5 * 3 + b5, k5 * 4 + b5].join(' , ');
+            const correct5 = `${k5}n + ${b5}`;
+            questions.push({
+                prompt: "جمله n ام الگوی زیر کدام است؟",
+                expr: `${seq5} , ...`,
+                options: buildUniqueOptions(correct5, [
+                    `${k5}n + ${k5 + b5}`,
+                    `${b5}n + ${k5}`,
+                    `${k5 + b5}n`
+                ]),
+                correct: 0,
+                hint: `اعداد ${k5} تا ${k5} تا زیاد می‌شوند؛ پس الگوی ${k5}n را با عدد ثابت مناسب تنظیم کن.`,
+                explanation: `اختلاف جملات ${k5} است پس ${k5}n داریم و برای n=1 داریم ${k5}(1) + ${b5} = ${k5 + b5}.`
+            });
+
+            const start6 = randInt(3, mv);
+            const seq6 = [start6, start6 + 1, start6 + 2, start6 + 3].join(' , ');
+            const correct6 = `n + ${start6 - 1}`;
+            questions.push({
+                prompt: "جمله n ام الگوی اعداد متوالی زیر کدام است؟",
+                expr: `${seq6} , ...`,
+                options: buildUniqueOptions(correct6, [
+                    `${start6}n`,
+                    `n + ${start6}`,
+                    `${start6}n + 1`
+                ]),
+                correct: 0,
+                hint: `جمله‌ها یکی‌یکی زیاد می‌شوند (ضریب n برابر ۱ است)؛ با n=1 عدد اول ${start6} حاصل شود.`,
+                explanation: `برای n=1 داریم 1 + ${start6 - 1} = ${start6} و هر بار ۱ واحد اضافه می‌شود؛ پس ${correct6}.`
+            });
+
+            const k7 = randInt(2, Math.min(6, mc)), b7 = randInt(1, Math.min(5, mv)), targetN7 = pickRandom([5, 7, 9]);
+            const ans7 = k7 * targetN7 - b7;
+            questions.push({
+                prompt: `با توجه به رابطه ${k7}n - ${b7}، جمله ${targetN7} ام الگو چیست؟`,
+                expr: `${k7}n - ${b7}   (n = ${targetN7})`,
+                options: buildUniqueOptions(`${ans7}`, [
+                    `${k7 * targetN7 + b7}`,
+                    `${ans7 - k7}`,
+                    `${k7 * targetN7}`
+                ]),
+                correct: 0,
+                hint: `${k7} را در ${targetN7} ضرب کن و ${b7} واحد کم کن.`,
+                explanation: `${k7}(${targetN7}) - ${b7} = ${k7 * targetN7} - ${b7} = ${ans7}.`
+            });
+
+            const k8 = randInt(2, Math.min(6, mc)), b8 = randInt(2, mv);
+            const seq8 = [k8 + b8, k8 * 2 + b8, k8 * 3 + b8].join(' , ');
+            const correct8 = `${k8}n + ${b8}`;
+            questions.push({
+                prompt: "رابطه عمومی الگوی زیر کدام است؟",
+                expr: `${seq8} , ...`,
+                options: buildUniqueOptions(correct8, [
+                    `${k8}n - ${b8}`,
+                    `${b8}n + ${k8}`,
+                    `${k8 + b8}n`
+                ]),
+                correct: 0,
+                hint: `الگو ${k8} تا ${k8} تا زیاد می‌شود و برای n=1 حاصل برابر ${k8 + b8} است.`,
+                explanation: `ضریب n عدد ${k8} است و برای n=1 داریم ${k8}(1) + ${b8} = ${k8 + b8}.`
+            });
+
+            const k9 = randInt(3, Math.min(7, mc)), sub9 = randInt(1, 3);
+            const seq9 = [k9 - sub9, k9 * 2 - sub9, k9 * 3 - sub9].join(' , ');
+            const correct9 = `${k9}n - ${sub9}`;
+            questions.push({
+                prompt: "جمله n ام الگوی زیر کدام گزینه است؟",
+                expr: `${seq9} , ...`,
+                options: buildUniqueOptions(correct9, [
+                    `${k9}n + ${sub9}`,
+                    `${k9 - sub9}n`,
+                    `n - ${sub9}`
+                ]),
+                correct: 0,
+                hint: `هر جمله ${k9} واحد زیاد می‌شود و برای n=1 باید به ${k9 - sub9} برسی.`,
+                explanation: `با فرمول ${correct9} برای n=1 داریم ${k9}(1) - ${sub9} = ${k9 - sub9}.`
+            });
+
+            const k10 = randInt(2, mc), targetN10 = 10;
+            const ans10 = k10 * targetN10;
+            questions.push({
+                prompt: `در الگوی مضرب‌های ${k10} (جمله n ام برابر ${k10}n)، جمله دهم کدام است؟`,
+                expr: `${k10}n   (n = 10)`,
+                options: buildUniqueOptions(`${ans10}`, [
+                    `${k10 + 10}`,
+                    `${ans10 + k10}`,
+                    `${ans10 - k10}`
+                ]),
+                correct: 0,
+                hint: `${k10} را در ۱۰ ضرب کن.`,
+                explanation: `${k10} × 10 = ${ans10}.`
+            });
+        } else if (topicKey === 'simplifying') {
+            const a1 = randInt(2, Math.min(5, mc)), b1 = randInt(2, Math.min(4, mc)), c1 = randInt(2, mv), d1 = randInt(2, mv);
+            const rx1 = a1 * b1 + d1, rc1 = -a1 * c1;
+            const correct1 = fmtBinomial(rx1, 'x', rc1, '');
+            questions.push({
+                prompt: "عبارت جبری زیر را ساده کنید:",
+                expr: `${a1}(${b1}x - ${c1}) + ${d1}x`,
+                options: buildUniqueOptions(correct1, [
+                    fmtBinomial(rx1, 'x', -c1, ''),
+                    fmtBinomial(a1 * b1, 'x', rc1, ''),
+                    fmtBinomial(rx1, 'x', -rc1, '')
+                ]),
+                correct: 0,
+                hint: `ابتدا عدد ${a1} را در جملات داخل پرانتز ضرب کن و سپس جملات متشابه را جمع کن.`,
+                explanation: `${a1 * b1}x - ${a1 * c1} + ${d1}x = ${correct1}.`
+            });
+
+            const a2 = randInt(2, Math.min(4, mc)), b2 = randInt(2, Math.min(5, mc)), c2 = randInt(2, Math.min(5, mc));
+            const d2 = randInt(1, Math.max(1, a2 * b2 - 1)), e2 = randInt(1, mv);
+            const rx2 = a2 * b2 - d2, ry2 = a2 * c2 + e2;
+            const correct2 = fmtBinomial(rx2, 'x', ry2, 'y');
+            questions.push({
+                prompt: "عبارت دومَتغیره زیر را ساده کنید:",
+                expr: `${a2}(${b2}x + ${c2}y) - ${fmtTerm(d2, 'x', true)} + ${fmtTerm(e2, 'y', true)}`,
+                options: buildUniqueOptions(correct2, [
+                    fmtBinomial(rx2, 'x', c2 + e2, 'y'),
+                    fmtBinomial(a2 * b2 + d2, 'x', ry2, 'y'),
+                    fmtBinomial(rx2, 'x', a2 * c2, 'y')
+                ]),
+                correct: 0,
+                hint: `ابتدا ${a2} را در پرانتز ضرب کن (${a2 * b2}x + ${a2 * c2}y)، سپس xها را با هم و yها را با هم جمع کن.`,
+                explanation: `${a2 * b2}x + ${a2 * c2}y - ${fmtTerm(d2, 'x', true)} + ${fmtTerm(e2, 'y', true)} = ${correct2}.`
+            });
+
+            const a3 = randInt(2, Math.min(5, mc)), b3 = randInt(2, Math.min(4, mc)), c3 = randInt(2, Math.min(5, mc)), d3 = randInt(1, Math.min(4, mc));
+            const ra3 = a3 + c3 * d3, rb3 = -a3 * b3 + c3;
+            const correct3 = fmtBinomial(ra3, 'a', rb3, 'b');
+            questions.push({
+                prompt: "ساده شده عبارت دومَتغیره زیر کدام گزینه است؟",
+                expr: `${a3}(a - ${b3}b) + ${c3}(${fmtTerm(d3, 'a', true)} + b)`,
+                options: buildUniqueOptions(correct3, [
+                    fmtBinomial(ra3, 'a', -b3 + c3, 'b'),
+                    fmtBinomial(ra3, 'a', -a3 * b3 - c3, 'b'),
+                    fmtBinomial(a3 + d3, 'a', rb3, 'b')
+                ]),
+                correct: 0,
+                hint: `در پرانتز اول ${a3} را در جملات ضرب کن و در پرانتز دوم ${c3} را در جملات ضرب کن.`,
+                explanation: `(${a3}a - ${a3 * b3}b) + (${c3 * d3}a + ${c3}b) = ${correct3}.`
+            });
+
+            const a4 = randInt(3, Math.min(6, mc)), b4 = randInt(2, Math.min(4, mc)), c4 = randInt(2, Math.min(5, mc)), d4 = randInt(2, Math.min(5, mc));
+            const rm4 = a4 * b4 - 2 * c4, rn4 = -a4 + 2 * d4;
+            const correct4 = fmtBinomial(rm4, 'm', rn4, 'n');
+            questions.push({
+                prompt: "حاصل ساده‌سازی عبارت دومَتغیره زیر چیست؟",
+                expr: `${a4}(${b4}m - n) - 2(${c4}m - ${d4}n)`,
+                options: buildUniqueOptions(correct4, [
+                    fmtBinomial(rm4, 'm', -a4 - 2 * d4, 'n'),
+                    fmtBinomial(rm4, 'm', -a4 + d4, 'n'),
+                    fmtBinomial(a4 * b4 + 2 * c4, 'm', rn4, 'n')
+                ]),
+                correct: 0,
+                hint: `مراقب علامت منفی پشت پرانتز دوم باش: -2 در -${d4}n می‌شود +${2 * d4}n.`,
+                explanation: `${a4 * b4}m - ${a4}n - ${2 * c4}m + ${2 * d4}n = ${correct4}.`
+            });
+
+            const a5 = randInt(6, 6 + mc), b5 = randInt(2, Math.min(5, mc)), c5 = randInt(3, mv);
+            const ry5 = a5 - b5;
+            const correct5 = fmtBinomial(ry5, 'y', c5, '');
+            questions.push({
+                prompt: "عبارت زیر را تا حد امکان ساده کنید:",
+                expr: `${a5}y - (${b5}y - ${c5})`,
+                options: buildUniqueOptions(correct5, [
+                    fmtBinomial(ry5, 'y', -c5, ''),
+                    fmtBinomial(a5 + b5, 'y', -c5, ''),
+                    fmtBinomial(a5 + b5, 'y', c5, '')
+                ]),
+                correct: 0,
+                hint: `منفی پشت پرانتز، علامت جملات داخل پرانتز را قرینه می‌کند (-${b5}y + ${c5}).`,
+                explanation: `${a5}y - ${b5}y + ${c5} = ${correct5}.`
+            });
+
+            const a6 = randInt(6, 6 + mc), b6 = randInt(2, Math.min(5, mc)), c6 = randInt(2, Math.min(6, mc));
+            const rx6 = a6 - 4, ry6 = -b6 + 2 * c6;
+            const correct6 = fmtBinomial(rx6, 'x', ry6, 'y');
+            questions.push({
+                prompt: "ساده شده عبارت دومَتغیره زیر کدام است؟",
+                expr: `${a6}x - ${b6}y - 2(2x - ${c6}y)`,
+                options: buildUniqueOptions(correct6, [
+                    fmtBinomial(rx6, 'x', -b6 - 2 * c6, 'y'),
+                    fmtBinomial(rx6, 'x', -b6 - c6, 'y'),
+                    fmtBinomial(a6 + 4, 'x', ry6, 'y')
+                ]),
+                correct: 0,
+                hint: `-2 را در هر دو جمله داخل پرانتز ضرب کن: -4x + ${2 * c6}y.`,
+                explanation: `${a6}x - ${b6}y - 4x + ${2 * c6}y = ${correct6}.`
+            });
+
+            const m7 = randInt(2, Math.min(5, mc)), x7 = randInt(2, Math.min(5, mc)), c7 = randInt(2, mv), extraX7 = randInt(2, mv);
+            const correct7 = fmtBinomial(m7 * x7 + extraX7, 'x', m7 * c7, '');
+            questions.push({
+                prompt: "عبارت زیر را ساده کنید:",
+                expr: `${m7}(${x7}x + ${c7}) + ${extraX7}x`,
+                options: buildUniqueOptions(correct7, [
+                    fmtBinomial(m7 * x7 + extraX7, 'x', c7, ''),
+                    fmtBinomial(m7 * x7, 'x', m7 * c7, ''),
+                    fmtBinomial(m7 * x7 - extraX7, 'x', m7 * c7, '')
+                ]),
+                correct: 0,
+                hint: `${m7} را در پرانتز ضرب کن و جملات دارای x را با هم جمع کن.`,
+                explanation: `${m7 * x7}x + ${m7 * c7} + ${extraX7}x = ${correct7}.`
+            });
+
+            const x8 = randInt(7, 7 + mc), subX8 = randInt(2, Math.min(6, mc)), addNum8 = randInt(3, mv);
+            const correct8 = fmtBinomial(x8 - subX8, 'x', addNum8, '');
+            questions.push({
+                prompt: "ساده شده عبارت زیر کدام گزینه است؟",
+                expr: `${x8}x + ${addNum8} - ${subX8}x`,
+                options: buildUniqueOptions(correct8, [
+                    fmtBinomial(x8 + subX8, 'x', addNum8, ''),
+                    fmtBinomial(x8 - subX8, 'x', -addNum8, ''),
+                    `${x8 - subX8 + addNum8}`
+                ]),
+                correct: 0,
+                hint: `${x8}x و -${subX8}x را با هم ساده کن؛ عدد ثابت +${addNum8} دست‌نخورده می‌ماند.`,
+                explanation: `(${x8}x - ${subX8}x) + ${addNum8} = ${correct8}.`
+            });
+
+            const k9 = randInt(2, Math.min(5, mc)), a9 = randInt(2, Math.min(5, mc)), b9 = randInt(2, Math.min(5, mc));
+            const correct9 = fmtBinomial(k9 * a9, 'a', -k9 * b9, 'b');
+            questions.push({
+                prompt: "پرانتز را باز کرده و عبارت زیر را بنویسید:",
+                expr: `${k9}(${a9}a - ${b9}b)`,
+                options: buildUniqueOptions(correct9, [
+                    fmtBinomial(k9 * a9, 'a', k9 * b9, 'b'),
+                    fmtBinomial(a9, 'a', -k9 * b9, 'b'),
+                    fmtBinomial(k9 + a9, 'a', -b9, 'b')
+                ]),
+                correct: 0,
+                hint: `عدد ${k9} را در هر دو جمله داخل پرانتز ضرب کن.`,
+                explanation: `${k9} × ${a9}a - ${k9} × ${b9}b = ${correct9}.`
+            });
+
+            const c10 = randInt(2, Math.min(5, mc)), x10 = randInt(2, Math.min(5, mc)), y10 = randInt(2, Math.min(5, mc)), addY10 = randInt(2, mv);
+            const correct10 = fmtBinomial(c10 * x10, 'x', c10 * y10 + addY10, 'y');
+            questions.push({
+                prompt: "حاصل ساده‌سازی عبارت زیر کدام است؟",
+                expr: `${c10}(${x10}x + ${y10}y) + ${addY10}y`,
+                options: buildUniqueOptions(correct10, [
+                    fmtBinomial(c10 * x10, 'x', y10 + addY10, 'y'),
+                    fmtBinomial(x10, 'x', c10 * y10 + addY10, 'y'),
+                    fmtBinomial(c10 * x10, 'x', c10 * y10 - addY10, 'y')
+                ]),
+                correct: 0,
+                hint: `ابتدا ${c10} را در داخل پرانتز ضرب کن و سپس yها را جمع کن.`,
+                explanation: `${c10 * x10}x + ${c10 * y10}y + ${addY10}y = ${correct10}.`
+            });
+        } else if (topicKey === 'translation') {
+            const k1 = randInt(2, Math.min(8, mc)), m1 = randInt(2, mv);
+            const correct1 = `${k1}x + ${m1}`;
+            questions.push({
+                prompt: "جمله فارسی زیر را به زبان جبری بنویسید:",
+                expr: `${wordFor(k1)} برابر عددی به علاوه ${toPersianDigits(m1)}`,
+                isText: true,
+                options: buildUniqueOptions(correct1, [
+                    `${k1}(x + ${m1})`,
+                    `x + ${k1 + m1}`,
+                    `${m1}x + ${k1}`
+                ]),
+                correct: 0,
+                hint: `اگر عدد مجهول را x بگیریم، ${wordFor(k1)} برابر آن می‌شود ${k1}x و به علاوه ${toPersianDigits(m1)} یعنی + ${m1}.`,
+                explanation: `${wordFor(k1)} برابر عدد (${k1}x) به علاوه ${toPersianDigits(m1)} به صورت ${correct1} نوشته می‌شود.`
+            });
+
+            const k2 = randInt(2, Math.min(7, mc)), m2 = randInt(2, mv);
+            const correct2 = `${k2}x - ${m2}`;
+            questions.push({
+                prompt: "عبارت جبری جمله زیر را انتخاب کنید:",
+                expr: `${toPersianDigits(m2)} واحد کمتر از ${wordFor(k2)} برابر یک عدد`,
+                isText: true,
+                options: buildUniqueOptions(correct2, [
+                    `${m2} - ${k2}x`,
+                    `${k2}(x - ${m2})`,
+                    `${m2}x - ${k2}`
+                ]),
+                correct: 0,
+                hint: `ابتدا ${wordFor(k2)} برابر عدد (${k2}x) را بنویس و سپس ${toPersianDigits(m2)} واحد از آن کم کن.`,
+                explanation: `${wordFor(k2)} برابر عدد برابر ${k2}x است و ${toPersianDigits(m2)} واحد کمتر از آن یعنی ${correct2}.`
+            });
+
+            const k3 = randInt(2, Math.min(6, mc)), m3 = randInt(2, mv);
+            const correct3 = `${k3}(x + ${m3})`;
+            questions.push({
+                prompt: "جمله کلامی زیر به صورت جبری چگونه نوشته می‌شود؟",
+                expr: `${wordFor(k3)} برابر مجموع یک عدد با ${toPersianDigits(m3)}`,
+                isText: true,
+                options: buildUniqueOptions(correct3, [
+                    `${k3}x + ${m3}`,
+                    `x + ${k3 * m3}`,
+                    `${m3}(x + ${k3})`
+                ]),
+                correct: 0,
+                hint: `چون کلِ «مجموع یک عدد با ${toPersianDigits(m3)}» در ${toPersianDigits(k3)} ضرب می‌شود، حتماً باید از پرانتز استفاده کنی.`,
+                explanation: `مجموع عدد و ${toPersianDigits(m3)} می‌شود (x + ${m3}) و ${wordFor(k3)} برابر آن برابر ${correct3} است.`
+            });
+
+            const k4 = randInt(3, mv);
+            const correct4 = `x - ${k4}`;
+            questions.push({
+                prompt: "اگر سن سارا x سال باشد، عبارت جبری جمله زیر کدام است؟",
+                expr: `سن سارا در ${toPersianDigits(k4)} سال گذشته`,
+                isText: true,
+                options: buildUniqueOptions(correct4, [
+                    `${k4} - x`,
+                    `x + ${k4}`,
+                    `${k4}x`
+                ]),
+                correct: 0,
+                hint: `در گذشته ${toPersianDigits(k4)} سال از سن فعلی او کم‌تر بوده است.`,
+                explanation: `برای به دست آوردن سن در ${toPersianDigits(k4)} سال قبل، ${toPersianDigits(k4)} واحد از x کم می‌کنیم: ${correct4}.`
+            });
+
+            let k5 = randInt(2, Math.min(6, mc)), m5 = randInt(2, Math.min(6, mc));
+            if (k5 === m5) m5++;
+            const correct5 = `${k5}x + ${m5}y`;
+            questions.push({
+                prompt: "عبارت جبری مناسب برای جمله زیر کدام است؟",
+                expr: `مجموع ${wordFor(k5)} برابر یک عدد با ${wordFor(m5)} برابر عددی دیگر`,
+                isText: true,
+                options: buildUniqueOptions(correct5, [
+                    `${k5 + m5}xy`,
+                    `${k5}(x + y)`,
+                    `${m5}x + ${k5}y`
+                ]),
+                correct: 0,
+                hint: `برای دو عدد مختلف از دو متغیر x و y استفاده کن.`,
+                explanation: `${wordFor(k5)} برابر عدد اول (${k5}x) به علاوه ${wordFor(m5)} برابر عدد دوم (${m5}y) می‌شود ${correct5}.`
+            });
+
+            const y6 = randInt(2, mv);
+            const correct6 = `x + ${y6}`;
+            questions.push({
+                prompt: "سن علی اکنون x سال است. سن او پس از چند سال آینده به صورت جبری چیست؟",
+                expr: `سن علی در ${toPersianDigits(y6)} سال آینده`,
+                isText: true,
+                options: buildUniqueOptions(correct6, [
+                    `x - ${y6}`,
+                    `${y6}x`,
+                    `${y6} - x`
+                ]),
+                correct: 0,
+                hint: `در آینده سن بیشتر می‌شود؛ پس ${toPersianDigits(y6)} واحد به x اضافه کن.`,
+                explanation: `سن آینده برابر ${correct6} سال است.`
+            });
+
+            const m7 = randInt(3, mv);
+            const correct7 = `${m7} - x`;
+            questions.push({
+                prompt: "عبارت جبری جمله زیر کدام است؟",
+                expr: `تفاضل ${toPersianDigits(m7)} از یک عدد (x)`,
+                isText: true,
+                options: buildUniqueOptions(correct7, [
+                    `x - ${m7}`,
+                    `${m7}x`,
+                    `x + ${m7}`
+                ]),
+                correct: 0,
+                hint: `عبارت را دقیقاً با ترتیب کلمات بخوان: ${toPersianDigits(m7)} منهای x.`,
+                explanation: `تفاضل ${toPersianDigits(m7)} از x به صورت ${correct7} نوشته می‌شود.`
+            });
+
+            const k8 = randInt(2, Math.min(6, mc)), m8 = randInt(2, mv);
+            const correct8 = `${k8}(x - ${m8})`;
+            questions.push({
+                prompt: "جمله فارسی زیر را به زبان جبری بنویسید:",
+                expr: `${wordFor(k8)} برابرِ (اختلاف یک عدد با ${toPersianDigits(m8)})`,
+                isText: true,
+                options: buildUniqueOptions(correct8, [
+                    `${k8}x - ${m8}`,
+                    `x - ${k8 * m8}`,
+                    `${m8}(x - ${k8})`
+                ]),
+                correct: 0,
+                hint: `اختلاف عدد و ${toPersianDigits(m8)} را داخل پرانتز قرار بده و در ${wordFor(k8)} ضرب کن.`,
+                explanation: `${wordFor(k8)} برابر (x - ${m8}) می‌شود ${correct8}.`
+            });
+
+            const k9 = randInt(2, Math.min(8, mc));
+            const correct9 = `${k9}x`;
+            questions.push({
+                prompt: "عبارت جبری مناسب برای عبارت زیر چیست؟",
+                expr: `${wordFor(k9)} برابر یک عدد مجهول`,
+                isText: true,
+                options: buildUniqueOptions(correct9, [
+                    `x + ${k9}`,
+                    `x - ${k9}`,
+                    `${k9} + x`
+                ]),
+                correct: 0,
+                hint: `«چند برابر» در جبر به معنای ضرب عدد در متغیر است.`,
+                explanation: `${wordFor(k9)} برابر x به صورت ${correct9} نوشته می‌شود.`
+            });
+
+            const add10 = randInt(4, 6 + mv);
+            const correct10 = `x + ${add10}`;
+            questions.push({
+                prompt: "عبارت جبری جمله زیر را انتخاب کنید:",
+                expr: `عددی به علاوه ${toPersianDigits(add10)}`,
+                isText: true,
+                options: buildUniqueOptions(correct10, [
+                    `${add10}x`,
+                    `x - ${add10}`,
+                    `${add10} - x`
+                ]),
+                correct: 0,
+                hint: `به علاوه یعنی علامت جمع (+).`,
+                explanation: `عدد x به علاوه ${toPersianDigits(add10)} می‌شود ${correct10}.`
+            });
+        } else if (topicKey === 'equations') {
+            const x1 = randInt(3, 6 + mv), a1 = randInt(4, 6 + mv), b1 = x1 + a1;
+            questions.push({
+                prompt: "جواب معادله زیر کدام است؟",
+                expr: `x + ${a1} = ${b1}`,
+                options: buildUniqueOptions(`${x1}`, [
+                    `${b1 + a1}`,
+                    `${-x1}`,
+                    `${x1 + 2}`
+                ]),
+                correct: 0,
+                hint: `${a1} را با علامت منفی به سمت دیگر تساوی ببر: x = ${b1} - ${a1}`,
+                explanation: `x = ${b1} - ${a1} = ${x1}.`
+            });
+
+            const x2 = randInt(2, Math.min(9, mv)), a2 = randInt(2, Math.min(6, mc)), b2 = randInt(3, mv);
+            const c2 = a2 * x2 - b2;
+            questions.push({
+                prompt: "مقدار x در معادله زیر چیست؟",
+                expr: `${a2}x - ${b2} = ${c2}`,
+                options: buildUniqueOptions(`${x2}`, [
+                    `${x2 + 2}`,
+                    `${Math.abs(c2 - b2)}`,
+                    `${x2 - 1}`
+                ]),
+                correct: 0,
+                hint: `ابتدا -${b2} را به سمت راست ببر (+${b2} می‌شود) و سپس بر ${a2} تقسیم کن.`,
+                explanation: `${a2}x = ${c2} + ${b2} ⟹ ${a2}x = ${c2 + b2} ⟹ x = ${x2}.`
+            });
+
+            const xSol3 = randInt(3, Math.min(10, mv)), a3 = randInt(2, Math.min(6, mc)), b3 = randInt(2, mv);
+            const rhs3 = a3 * xSol3 + b3;
+            const correctEq3 = `${a3}x + ${b3} = ${rhs3}`;
+            questions.push({
+                prompt: `کدام معادله، جواب x = ${xSol3} دارد؟`,
+                expr: `جواب معادله:   x = ${xSol3}`,
+                options: buildUniqueOptions(correctEq3, [
+                    `${a3}x + ${b3} = ${rhs3 + a3}`,
+                    `${a3}x - ${b3} = ${rhs3}`,
+                    `${a3 + 1}x + ${b3} = ${rhs3}`
+                ]),
+                correct: 0,
+                hint: `عدد ${xSol3} را به جای x در معادله‌ها قرار بده؛ در معادله درست، طرف چپ برابر ${rhs3} می‌شود.`,
+                explanation: `با قرار دادن x = ${xSol3} در ${correctEq3} داریم: ${a3}(${xSol3}) + ${b3} = ${rhs3} که تساوی برقرار است.`
+            });
+
+            const xSol4 = randInt(2, Math.min(8, mv)), a4 = randInt(2, Math.min(5, mc)), b4 = randInt(1, Math.min(6, mc));
+            const rhs4 = a4 * (xSol4 + b4);
+            const correctEq4 = `${a4}(x + ${b4}) = ${rhs4}`;
+            questions.push({
+                prompt: `کدام معادله به ازای x = ${xSol4} درست است؟`,
+                expr: `جواب معادله:   x = ${xSol4}`,
+                options: buildUniqueOptions(correctEq4, [
+                    `${a4}(x + ${b4}) = ${rhs4 - a4}`,
+                    `${a4}(x - ${b4}) = ${rhs4}`,
+                    `${a4}x + ${b4} = ${rhs4}`
+                ]),
+                correct: 0,
+                hint: `ابتدا داخل پرانتز را با x = ${xSol4} جمع کن (${xSol4 + b4}) و در ${a4} ضرب کن.`,
+                explanation: `در ${correctEq4} با x = ${xSol4} داریم: ${a4}(${xSol4} + ${b4}) = ${a4} × ${xSol4 + b4} = ${rhs4}.`
+            });
+
+            const kProb5 = randInt(2, Math.min(7, mc)), addProb5 = randInt(3, mv), ansProb5 = randInt(4, Math.min(12, mv + 2));
+            const totalProb5 = kProb5 * ansProb5 + addProb5;
+            const correctEq5 = `${kProb5}x + ${addProb5} = ${totalProb5}`;
+            questions.push({
+                prompt: "مسئله زیر را به صورت یک معادله بنویسید:",
+                expr: `${wordFor(kProb5)} برابر عددی (x) به علاوه ${toPersianDigits(addProb5)} برابر ${toPersianDigits(totalProb5)} شده است.`,
+                isText: true,
+                options: buildUniqueOptions(correctEq5, [
+                    `${kProb5}(x + ${addProb5}) = ${totalProb5}`,
+                    `${kProb5}x - ${addProb5} = ${totalProb5}`,
+                    `x + ${kProb5 + addProb5} = ${totalProb5}`
+                ]),
+                correct: 0,
+                hint: `${wordFor(kProb5)} برابر عدد می‌شود ${kProb5}x و به علاوه ${toPersianDigits(addProb5)} یعنی + ${addProb5} و مساوی ${toPersianDigits(totalProb5)}.`,
+                explanation: `تبدیل جمله به تساوی ریاضی می‌شود: ${correctEq5}.`
+            });
+
+            const kProb6 = randInt(2, Math.min(6, mc)), subProb6 = randInt(2, mv), ansProb6 = randInt(5, Math.min(12, mv + 2));
+            const remProb6 = kProb6 * ansProb6 - subProb6;
+            const correctEq6 = `${kProb6}x - ${subProb6} = ${remProb6}`;
+            questions.push({
+                prompt: "مسئله زیر را به صورت معادله نمایش دهید:",
+                expr: `از ${wordFor(kProb6)} برابر عددی (x)، ${toPersianDigits(subProb6)} واحد کم کنیم حاصل ${toPersianDigits(remProb6)} می‌شود.`,
+                isText: true,
+                options: buildUniqueOptions(correctEq6, [
+                    `${subProb6} - ${kProb6}x = ${remProb6}`,
+                    `${kProb6}(x - ${subProb6}) = ${remProb6}`,
+                    `${kProb6}x + ${subProb6} = ${remProb6}`
+                ]),
+                correct: 0,
+                hint: `ابتدا ${kProb6}x را بنویس و سپس ${subProb6} را از آن کم کن و مساوی ${remProb6} قرار بده.`,
+                explanation: `کم کردن ${subProb6} واحد از ${kProb6}x و مساوی قرار دادن با ${remProb6} معادله ${correctEq6} را می‌دهد.`
+            });
+
+            const x7 = randInt(2, Math.min(8, mv)), c7 = randInt(2, Math.min(5, mc)), diff7 = randInt(2, Math.min(5, mc));
+            const a7 = c7 + diff7, b7 = randInt(2, mv), d7 = diff7 * x7 + b7;
+            questions.push({
+                prompt: "معادله زیر را حل کنید:",
+                expr: `${a7}x + ${b7} = ${c7}x + ${d7}`,
+                options: buildUniqueOptions(`${x7}`, [
+                    `${x7 + 3}`,
+                    `${d7 - b7}`,
+                    `${x7 - 1}`
+                ]),
+                correct: 0,
+                hint: "مجهول‌ها (xها) را یک طرف و اعداد معلوم را طرف دیگر جمع کن.",
+                explanation: `${a7}x - ${c7}x = ${d7} - ${b7} ⟹ ${diff7}x = ${d7 - b7} ⟹ x = ${x7}.`
+            });
+
+            const xSol8 = randInt(4, 6 + mv), sub8 = randInt(2, Math.min(8, mv));
+            const rhs8 = xSol8 - sub8;
+            const correctEq8 = `x - ${sub8} = ${rhs8}`;
+            questions.push({
+                prompt: `کدام معادله جواب x = ${xSol8} دارد؟`,
+                expr: `جواب معادله:   x = ${xSol8}`,
+                options: buildUniqueOptions(correctEq8, [
+                    `x + ${sub8} = ${rhs8}`,
+                    `x - ${sub8} = ${rhs8 + 3}`,
+                    `${sub8} - x = ${rhs8}`
+                ]),
+                correct: 0,
+                hint: `اگر x = ${xSol8} باشد، ${xSol8} - ${sub8} برابر ${rhs8} می‌شود.`,
+                explanation: `در ${correctEq8} با جایگذاری x = ${xSol8} داریم: ${xSol8} - ${sub8} = ${rhs8}.`
+            });
+
+            const xProb9 = randInt(5, 6 + mv), addProb9 = randInt(4, mv);
+            const sumProb9 = xProb9 + addProb9;
+            const correctEq9 = `x + ${addProb9} = ${sumProb9}`;
+            questions.push({
+                prompt: "مسئله زیر را به صورت معادله بنویسید:",
+                expr: `عددی (x) با ${toPersianDigits(addProb9)} جمع شده و حاصل برابر ${toPersianDigits(sumProb9)} شده است.`,
+                isText: true,
+                options: buildUniqueOptions(correctEq9, [
+                    `x - ${addProb9} = ${sumProb9}`,
+                    `${addProb9}x = ${sumProb9}`,
+                    `x + ${sumProb9} = ${addProb9}`
+                ]),
+                correct: 0,
+                hint: `عدد x به علاوه ${addProb9} مساوی ${sumProb9}.`,
+                explanation: `معادله مناسب مسئله ${correctEq9} است.`
+            });
+
+            const a10 = randInt(2, Math.min(5, mc)), b10 = randInt(1, Math.min(5, mc)), x10 = b10 + randInt(2, Math.min(7, mv));
+            const c10 = a10 * (x10 - b10);
+            questions.push({
+                prompt: "در معادله زیر مقدار مجهول کدام است؟",
+                expr: `${a10}(x - ${b10}) = ${c10}`,
+                options: buildUniqueOptions(`${x10}`, [
+                    `${x10 - b10}`,
+                    `${c10 - b10}`,
+                    `${x10 + 2}`
+                ]),
+                correct: 0,
+                hint: `ابتدا پرانتز را باز کن (${a10}x - ${a10 * b10} = ${c10}) یا طرفین را بر ${a10} تقسیم کن.`,
+                explanation: `${a10}x - ${a10 * b10} = ${c10} ⟹ ${a10}x = ${c10 + a10 * b10} ⟹ x = ${x10}.`
+            });
+        }
+
+        return shuffle(questions).slice(0, 10);
+    }
+
+    let currentTopicKey = '';
+    let currentLevelKey = 'easy';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let totalWrongAttempts = 0;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let soundEnabled = true;
+    let questionSolved = false;
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(type) {
+        if (!soundEnabled) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.3);
+        } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(200, now);
+            osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+        } else if (type === 'win') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.1);
+            osc.frequency.setValueAtTime(783.99, now + 0.2);
+            osc.frequency.setValueAtTime(1046.50, now + 0.3);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+            osc.start(now);
+            osc.stop(now + 0.6);
+        }
+    }
+
+    document.getElementById('soundToggle').addEventListener('click', function() {
+        soundEnabled = !soundEnabled;
+        this.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    function switchScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        document.getElementById('homeBtn').style.display = (screenId === 'startScreen') ? 'none' : 'flex';
+    }
+
+    function formatTime(totalSec) {
+        const mins = Math.floor(totalSec / 60).toString().padStart(2, '0');
+        const secs = (totalSec % 60).toString().padStart(2, '0');
+        return `${toPersianDigits(mins)}:${toPersianDigits(secs)}`;
+    }
+
+    function startGame(topicKey) {
+        currentTopicKey = topicKey;
+        currentLevelKey = selectedLevel;
+        const cfg = levelConfig[currentLevelKey];
+
+        currentQuestions = generateQuestions(topicKey, currentLevelKey);
+        currentIndex = 0;
+        score = 0;
+        totalWrongAttempts = 0;
+        elapsedSeconds = 0;
+
+        document.getElementById('currentTopicBadge').textContent = topicTitles[topicKey];
+        document.getElementById('currentLevelBadge').textContent = `سطح: ${cfg.label}`;
+        document.getElementById('hudRuleText').textContent =
+            `پاسخ درست: ${toPersianDigits(cfg.reward)}+ | پاسخ غلط: ${toPersianDigits(cfg.penalty)}-`;
+        document.getElementById('timerDisplay').textContent = formatTime(0);
+
+        updateHUD();
+        switchScreen('gameScreen');
+        startStopwatch();
+        loadQuestion();
+    }
+
+    function replayCurrentTopic() {
+        if (currentTopicKey) {
+            startGame(currentTopicKey);
+        }
+    }
+
+    function startStopwatch() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            elapsedSeconds++;
+            document.getElementById('timerDisplay').textContent = formatTime(elapsedSeconds);
+        }, 1000);
+    }
+
+    function updateHUD() {
+        document.getElementById('questionCounterTop').textContent = `سوال ${toPersianDigits(currentIndex + 1)} از ${toPersianDigits(currentQuestions.length)}`;
+        document.getElementById('scoreDisplay').textContent = toPersianDigits(score);
+        const progress = (currentIndex / currentQuestions.length) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    function loadQuestion() {
+        questionSolved = false;
+        updateHUD();
+
+        const q = currentQuestions[currentIndex];
+        document.getElementById('questionPrompt').textContent = q.prompt;
+
+        const exprEl = document.getElementById('mathExpression');
+        if (q.expr) {
+            exprEl.innerHTML = q.expr;
+            exprEl.style.display = 'inline-block';
+        } else {
+            exprEl.innerHTML = '';
+            exprEl.style.display = 'none';
+        }
+
+        if (q.isText) {
+            exprEl.classList.add('text-expr');
+        } else {
+            exprEl.classList.remove('text-expr');
+        }
+
+        const shapeContainer = document.getElementById('shapeContainer');
+        if (q.shapeSVG) {
+            shapeContainer.innerHTML = q.shapeSVG;
+            shapeContainer.style.display = 'flex';
+        } else {
+            shapeContainer.innerHTML = '';
+            shapeContainer.style.display = 'none';
+        }
+
+        const feedback = document.getElementById('feedbackBox');
+        feedback.style.display = 'none';
+        feedback.className = 'feedback-box';
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('hintBtn').disabled = false;
+
+        const optionsContainer = document.getElementById('optionsContainer');
+        optionsContainer.innerHTML = '';
+
+        const optionObjects = shuffle(q.options.map((text, idx) => ({
+            text: text,
+            isCorrect: idx === q.correct
+        })));
+
+        optionObjects.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span class="math-opt">${opt.text}</span>`;
+            btn.onclick = () => checkAnswer(btn, opt.isCorrect, q.explanation);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedBtn, isCorrect, explanation) {
+        if (questionSolved) return;
+        const cfg = levelConfig[currentLevelKey] || levelConfig.easy;
+
+        if (isCorrect) {
+            questionSolved = true;
+            playTone('correct');
+            selectedBtn.classList.add('correct');
+            score += cfg.reward;
+            updateHUD();
+
+            document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+            document.getElementById('hintBtn').disabled = true;
+
+            showFeedback(`✅ آفرین! درست بود (${toPersianDigits(cfg.reward)}+ امتیاز) — ${explanation}`, 'success');
+            prepareNextStep();
+        } else {
+            playTone('wrong');
+            selectedBtn.classList.add('wrong');
+            selectedBtn.disabled = true;
+            score -= cfg.penalty;
+            totalWrongAttempts++;
+            updateHUD();
+
+            showFeedback(`❌ اشتباه بود! (${toPersianDigits(cfg.penalty)}- نمره منفی) — دوباره تلاش کن و گزینه دیگری را انتخاب کن.`, 'error');
+        }
+    }
+
+    function showHint() {
+        const q = currentQuestions[currentIndex];
+        showFeedback(`💡 راهنما: ${q.hint}`, 'hint');
+        document.getElementById('hintBtn').disabled = true;
+    }
+
+    function showFeedback(text, type) {
+        const box = document.getElementById('feedbackBox');
+        box.textContent = text;
+        box.className = `feedback-box ${type}`;
+        box.style.display = 'block';
+    }
+
+    function prepareNextStep() {
+        const nextBtn = document.getElementById('nextBtn');
+        if (currentIndex === currentQuestions.length - 1) {
+            nextBtn.textContent = 'پایان مرحله و مشاهده کارنامه 🏆';
+        } else {
+            nextBtn.textContent = 'سوال بعدی ⬅️';
+        }
+        nextBtn.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentIndex >= currentQuestions.length - 1) {
+            endGame();
+        } else {
+            currentIndex++;
+            loadQuestion();
+        }
+    }
+
+    function endGame() {
+        clearInterval(timerInterval);
+        document.getElementById('progressBar').style.width = '100%';
+        switchScreen('resultScreen');
+
+        const cfg = levelConfig[currentLevelKey] || levelConfig.easy;
+        document.getElementById('finalScore').textContent = `${toPersianDigits(score)} امتیاز`;
+        document.getElementById('finalTime').textContent = formatTime(elapsedSeconds);
+        document.getElementById('wrongAttemptsCount').textContent = `${toPersianDigits(totalWrongAttempts)} بار`;
+
+        playTone('win');
+        document.getElementById('trophyIcon').textContent = '🏆';
+        document.getElementById('resultTitle').textContent = 'تبریک! مرحله را به پایان رساندی';
+        document.getElementById('resultSubtitle').textContent =
+            `سطح ${cfg.label} • ۱۰ سوال با اعداد تصادفی ثبت شد. می‌توانی دوباره با اعداد جدید تمرین کنی.`;
+
+        if (typeof confetti === 'function') {
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+    }
+
+    function goHome() {
+        clearInterval(timerInterval);
+        switchScreen('startScreen');
+    }
+
+    function toPersianDigits(num) {
+        const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return num.toString().replace(/\d/g, x => persianDigits[x]);
+    }
+</script>
+
+</body>
+</html>
